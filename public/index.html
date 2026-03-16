@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Simulator v2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:#0D1117;color:#F0F6FC;line-height:1.5}
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#161B22;border-bottom:1px solid #30363D;position:sticky;top:0;z-index:100}
+.top-bar-left{display:flex;align-items:center;gap:12px}
+.logo{width:36px;height:36px;background:#0E7490;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.top-title{font-weight:700;font-size:18px}
+.version-badge{font-size:12px;color:#8B949E;font-weight:400}
+.top-subtitle{font-size:12px;color:#8B949E}
+.layout{display:flex;gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}
+.sidebar{width:300px;flex-shrink:0}
+.center{flex:1;min-width:0}
+.section{background:#161B22;border-radius:12px;padding:16px;margin-bottom:16px}
+.section-header{font-weight:700;font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.badge{background:#0E7490;color:#fff;font-size:12px;font-weight:600;min-width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.game-card{background:#0D1B2A;border:1px solid #1C3A4A;border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;transition:border-color .2s}
+.game-card:hover,.game-card.active{border-color:#2DD4BF}
+.game-tag{display:inline-block;background:#0E4A5C;color:#2DD4BF;font-size:10px;font-weight:600;text-transform:uppercase;padding:2px 8px;border-radius:9999px;margin-bottom:4px}
+.game-name{font-weight:700;font-size:14px}
+.game-desc{font-size:12px;color:#8B949E}
+.user-card{background:#0D1B2A;border:1px solid #1C3A4A;border-radius:8px;padding:12px;margin-bottom:8px;text-align:center}
+.avatar{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+.user-name{font-weight:700;font-size:14px}
+.user-handle{font-size:12px;color:#8B949E}
+.form-group{margin-bottom:8px}
+.form-group label{display:block;font-size:12px;color:#8B949E;margin-bottom:4px}
+.form-group input,.form-group textarea,.select-dark{width:100%;padding:10px 12px;background:#0D1117;border:1px solid #30363D;border-radius:6px;color:#F0F6FC;font-size:14px;font-family:inherit}
+.form-row{display:flex;gap:8px}
+.form-row .form-group{flex:1}
+.btn-primary{background:#0D9488;color:#fff;font-weight:700;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;width:100%}
+.btn-primary:hover{background:#14B8A6}
+.btn-outline{background:transparent;color:#2DD4BF;border:1px solid #30363D;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px}
+.btn-accent{background:#0891B2;color:#fff;font-weight:700;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:14px}
+.post-area{background:#161B22;border-radius:12px;padding:16px;margin-bottom:16px}
+.post-area label{font-size:13px;color:#8B949E;margin-bottom:4px;display:block}
+.post-area textarea{width:100%;min-height:100px;resize:vertical;background:#0D1117;border:1px solid #30363D;border-radius:8px;padding:12px;color:#F0F6FC;font-size:14px;font-family:inherit;margin-bottom:8px}
+.post-actions{display:flex;justify-content:space-between}
+.reply-indicator{font-size:12px;color:#8B949E;margin-top:8px}.reply-indicator span{color:#2DD4BF}
+.tweet-card{background:#111827;border-left:4px solid #06B6D4;border-radius:0 8px 8px 0;padding:16px;margin-bottom:12px}
+.tweet-header{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.tweet-header .avatar{width:36px;height:36px;font-size:14px;flex-shrink:0}
+.tweet-name-col{flex:1}
+.tweet-name{font-weight:700;font-size:14px}
+.tweet-handle{font-size:12px;color:#8B949E}
+.tweet-time{font-size:12px;color:#8B949E}
+.tweet-reply-to{font-size:12px;color:#8B949E;margin-bottom:4px}.tweet-reply-to .mention{color:#2DD4BF}
+.tweet-body{font-size:14px;white-space:pre-wrap;word-wrap:break-word;margin-bottom:8px}.tweet-body .mention{color:#2DD4BF}
+.tweet-media{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.tweet-media img{max-height:200px;border-radius:6px}
+.tweet-footer{display:flex;justify-content:space-between;align-items:center}
+.tweet-tag{display:inline-block;background:#0E4A5C;color:#2DD4BF;font-size:10px;font-weight:600;text-transform:uppercase;padding:2px 8px;border-radius:9999px}
+.tweet-reply-btn{background:transparent;color:#8B949E;border:1px solid #30363D;padding:4px 12px;border-radius:6px;cursor:pointer;font-size:12px}
+.tweet-reply-btn:hover{color:#2DD4BF;border-color:#2DD4BF}
+.empty-card{background:#0D1B2A;border:1px solid #1C3A4A;border-radius:8px;padding:16px;color:#8B949E;font-size:14px;margin-bottom:12px}
+@media(max-width:1100px){.right-sidebar{display:none}}
+@media(max-width:800px){.left-sidebar{display:none}.layout{padding:8px}}
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <div class="top-bar-left">
+    <div class="logo">X</div>
+    <div><div class="top-title">X Simulator v2 <span class="version-badge">v13</span></div>
+    <div class="top-subtitle" id="headerSub">Loading...</div></div>
+  </div>
+  <div class="top-bar-right">
+    <button class="btn-outline" onclick="togglePanel('left')">Games + Users</button>
+    <button class="btn-outline" onclick="togglePanel('right')">DMs</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar left-sidebar" id="leftSidebar">
+    <div class="section">
+      <div class="section-header">Games <span class="badge" id="gamesCount">0</span></div>
+      <div id="gamesList"></div>
+      <div class="form-group"><label>Game title</label><input id="ngt" placeholder="Battle Chess"></div>
+      <div class="form-row"><div class="form-group"><label>Tag</label><input id="ngtag" placeholder="BATTLE_CHESS"></div>
+      <div class="form-group"><label>Status</label><input id="ngst" placeholder="Move 1"></div></div>
+      <button class="btn-primary" onclick="addGame()">Add game</button>
+    </div>
+    <div class="section">
+      <div class="section-header">Users <span class="badge" id="usersCount">0</span></div>
+      <div id="usersList"></div>
+      <div class="form-group"><label>Display name</label><input id="nun" placeholder="Player"></div>
+      <div class="form-row"><div class="form-group"><label>Handle</label><input id="nuh" placeholder="player"></div>
+      <div class="form-group"><label>Color</label><input type="color" id="nuc" value="#3B82F6"></div></div>
+      <button class="btn-primary" onclick="addUser()">Add user</button>
+    </div>
+  </aside>
+  <main class="center">
+    <div class="post-area">
+      <label>Posting as</label><select id="postAs" class="select-dark"></select>
+      <textarea id="postText" placeholder="Narrate the next move, rule, or plot twist..."></textarea>
+      <div class="post-actions"><button class="btn-outline" onclick="clearReply()">Clear reply</button><button class="btn-accent" onclick="postUpdate()">Post update</button></div>
+      <div id="replyInd" class="reply-indicator" style="display:none">Replying to <span id="replyName"></span></div>
+    </div>
+    <div class="section-header">Timeline <span class="badge" id="tlCount">0</span></div>
+    <div id="timeline"></div>
+  </main>
+  <aside class="sidebar right-sidebar" id="rightSidebar">
+    <div class="section">
+      <div class="section-header">Direct Messages <span class="badge">0</span></div>
+      <div class="empty-card">No DM threads yet.</div>
+    </div>
+  </aside>
+</div>
+<script>
+let S={games:[],users:[],tweets:[]},gi=0,rid=null;
+async function init(){try{const r=await fetch('/api/store');const d=await r.json();if(d&&d.games)S=d}catch(e){}render()}
+async function save(){await fetch('/api/store',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)})}
+function render(){rGames();rUsers();rTL();rPostAs();
+document.getElementById('gamesCount').textContent=S.games.length;
+document.getElementById('usersCount').textContent=S.users.length;
+const g=S.games[gi];document.getElementById('headerSub').textContent=g?`${g.tag} · ${g.title}`:'No games';
+document.getElementById('tlCount').textContent=getTweets().length}
+function rGames(){document.getElementById('gamesList').innerHTML=S.games.map((g,i)=>`<div class="game-card ${i===gi?'active':''}" onclick="gi=${i};render()"><span class="game-tag">${esc(g.tag)}</span><div class="game-name">${esc(g.title)}</div><div class="game-desc">${esc(g.description||'')}</div></div>`).join('')}
+function rUsers(){document.getElementById('usersList').innerHTML=S.users.map(u=>`<div class="user-card"><div class="avatar" style="background:${u.color||'#3B82F6'}">${(u.name||'?')[0].toUpperCase()}</div><div class="user-name">${esc(u.name)}</div><div class="user-handle">@${esc(u.handle)}</div></div>`).join('')}
+function rPostAs(){document.getElementById('postAs').innerHTML=S.users.map(u=>`<option value="${u.id}">${esc(u.name)} (@${esc(u.handle)})</option>`).join('')}
+function getTweets(){const g=S.games[gi];return g?S.tweets.filter(t=>t.gameId===g.id):S.tweets}
+function rTL(){const tw=getTweets();const el=document.getElementById('timeline');
+if(!tw.length){el.innerHTML='<div class="empty-card">No tweets yet.</div>';return}
+el.innerHTML=tw.map(t=>{const rt=t.replyToId?S.tweets.find(r=>r.id===t.replyToId):null;
+const g=S.games.find(g=>g.id===t.gameId);
+return`<div class="tweet-card"><div class="tweet-header"><div class="avatar" style="background:${t.userColor||'#3B82F6'}">${(t.userName||'?')[0].toUpperCase()}</div><div class="tweet-name-col"><div class="tweet-name">${esc(t.userName)}</div><div class="tweet-handle">@${esc(t.userHandle)}</div></div><div class="tweet-time">${ago(t.timestamp)}</div></div>${rt?`<div class="tweet-reply-to">Replying to <span class="mention">@${esc(rt.userHandle)}</span></div>`:''}<div class="tweet-body">${hl(esc(t.text))}</div>${t.media&&t.media.length?`<div class="tweet-media">${t.media.map(m=>`<img src="${m}" alt="media">`).join('')}</div>`:''}<div class="tweet-footer">${g?`<span class="tweet-tag">${esc(g.tag)}</span>`:'<span></span>'}<button class="tweet-reply-btn" onclick="setReply('${t.id}')">Reply</button></div></div>`}).join('')}
+function addGame(){const t=document.getElementById('ngt').value.trim(),tag=document.getElementById('ngtag').value.trim(),st=document.getElementById('ngst').value.trim();if(!t||!tag)return;S.games.push({id:Date.now().toString(),title:t,tag,status:st,description:''});document.getElementById('ngt').value='';document.getElementById('ngtag').value='';document.getElementById('ngst').value='';save();render()}
+function addUser(){const n=document.getElementById('nun').value.trim(),h=document.getElementById('nuh').value.trim(),c=document.getElementById('nuc').value;if(!n||!h)return;S.users.push({id:Date.now().toString(),name:n,handle:h,color:c});document.getElementById('nun').value='';document.getElementById('nuh').value='';save();render()}
+function postUpdate(){const txt=document.getElementById('postText').value.trim(),uid=document.getElementById('postAs').value,u=S.users.find(x=>x.id===uid);if(!txt||!u)return;const g=S.games[gi];S.tweets.push({id:Date.now().toString(),gameId:g?g.id:null,userId:u.id,userName:u.name,userHandle:u.handle,userColor:u.color,text:txt,replyToId:rid,media:[],timestamp:new Date().toISOString()});document.getElementById('postText').value='';clearReply();save();render()}
+function setReply(id){const t=S.tweets.find(x=>x.id===id);if(!t)return;rid=id;document.getElementById('replyInd').style.display='block';document.getElementById('replyName').textContent='@'+t.userHandle}
+function clearReply(){rid=null;document.getElementById('replyInd').style.display='none'}
+function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function hl(h){return h.replace(/@(\w+)/g,'<span class="mention">@$1</span>')}
+function ago(ts){if(!ts)return'';const d=Date.now()-new Date(ts).getTime(),m=Math.floor(d/6e4);if(m<1)return'now';if(m<60)return m+'m';const h=Math.floor(m/60);if(h<24)return h+'h';return Math.floor(h/24)+'d'}
+function togglePanel(s){const el=document.getElementById(s==='left'?'leftSidebar':'rightSidebar');el.style.display=el.style.display==='none'?'':'none'}
+init();
+</script>
+</body>
+</html>

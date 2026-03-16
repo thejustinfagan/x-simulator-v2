@@ -1,0 +1,8 @@
+{
+  "name": "x-simulator-v2",
+  "version": "2.0.0",
+  "description": "X Thread Simulator — QA staging for game bot threads",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.18.2" }
+}

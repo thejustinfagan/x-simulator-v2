@@ -1,0 +1,215 @@
+{
+  "games": [
+    {
+      "id": "bc1",
+      "title": "Battle Chess",
+      "tag": "BATTLE_CHESS",
+      "status": "Seed: BRNKBN",
+      "description": "6x6 Total Annihilation \u2014 Fischer Random"
+    }
+  ],
+  "users": [
+    {
+      "id": "bot1",
+      "name": "Battle Dinghy",
+      "handle": "battle_dinghy",
+      "color": "#0891B2"
+    },
+    {
+      "id": "p1",
+      "name": "The Mayor",
+      "handle": "TheMayorYOLO",
+      "color": "#8B5CF6"
+    },
+    {
+      "id": "p2",
+      "name": "ThreadPlay",
+      "handle": "thread_play",
+      "color": "#EF4444"
+    }
+  ],
+  "tweets": [
+    {
+      "id": "1773664777049",
+      "gameId": "bc1",
+      "userId": "p1",
+      "userName": "The Mayor",
+      "userHandle": "TheMayorYOLO",
+      "userColor": "#8B5CF6",
+      "text": "Hey @thread_play I challenge you to a game of @battle_dinghy #battlechess",
+      "replyToId": null,
+      "media": [],
+      "timestamp": "2026-03-16T10:00:00.000Z"
+    },
+    {
+      "id": "1773664777227",
+      "gameId": "bc1",
+      "userId": "bot1",
+      "userName": "Battle Dinghy",
+      "userHandle": "battle_dinghy",
+      "userColor": "#0891B2",
+      "text": "2/ \u2694\ufe0f BATTLE CHESS Game #1\n\n6x6 Total Annihilation\nSeed: BRNKBN\n\n\u26aa White: @TheMayorYOLO\n\u26ab Black: @thread_play\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!\n\nFormat: e2e4",
+      "replyToId": "1773664777049",
+      "media": [
+        "/boards/move_0.png"
+      ],
+      "timestamp": "2026-03-16T11:00:00.000Z"
+    },
+    {
+      "id": "1773664777310",
+      "gameId": "bc1",
+      "userId": "p1",
+      "userName": "The Mayor",
+      "userHandle": "TheMayorYOLO",
+      "userColor": "#8B5CF6",
+      "text": "@battle_dinghy a2a3",
+      "replyToId": "1773664777227",
+      "media": [],
+      "timestamp": "2026-03-16T12:00:00.000Z"
+    },
+    {
+      "id": "1773664777420",
+      "gameId": "bc1",
+      "userId": "bot1",
+      "userName": "Battle Dinghy",
+      "userHandle": "battle_dinghy",
+      "userColor": "#0891B2",
+      "text": "4/ \u2694\ufe0f Move 1: a2\u2192a3 \u2713\n\nW:12 B:12\n\n@thread_play, make your move!",
+      "replyToId": "1773664777310",
+      "media": [
+        "/boards/move_1.png"
+      ],
+      "timestamp": "2026-03-16T13:00:00.000Z"
+    },
+    {
+      "id": "1773664777502",
+      "gameId": "bc1",
+      "userId": "p2",
+      "userName": "ThreadPlay",
+      "userHandle": "thread_play",
+      "userColor": "#EF4444",
+      "text": "@battle_dinghy a5a4",
+      "replyToId": "1773664777420",
+      "media": [],
+      "timestamp": "2026-03-16T14:00:00.000Z"
+    },
+    {
+      "id": "1773664777570",
+      "gameId": "bc1",
+      "userId": "bot1",
+      "userName": "Battle Dinghy",
+      "userHandle": "battle_dinghy",
+      "userColor": "#0891B2",
+      "text": "6/ \u2694\ufe0f Move 2: a5\u2192a4 \u2713\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!",
+      "replyToId": "1773664777502",
+      "media": [
+        "/boards/move_2.png"
+      ],
+      "timestamp": "2026-03-16T15:00:00.000Z"
+    },
+    {
+      "id": "1773664777609",
+      "gameId": "bc1",
+      "userId": "p1",
+      "userName": "The Mayor",
+      "userHandle": "TheMayorYOLO",
+      "userColor": "#8B5CF6",
+      "text": "@battle_dinghy b2b3",
+      "replyToId": "1773664777570",
+      "media": [],
+      "timestamp": "2026-03-16T16:00:00.000Z"
+    },
+    {
+      "id": "1773664777643",
+      "gameId": "bc1",
+      "userId": "bot1",
+      "userName": "Battle Dinghy",
+      "userHandle": "battle_dinghy",
+      "userColor": "#0891B2",
+      "text": "8/ \u2694\ufe0f Move 3: b2\u2192b3 \u2713\n\nW:12 B:12\n\n@thread_play, make your move!",
+      "replyToId": "1773664777609",
+      "media": [
+        "/boards/move_3.png"
+      ],
+      "timestamp": "2026-03-16T17:00:00.000Z"
+    },
+    {
+      "id": "1773664777682",
+      "gameId": "bc1",
+      "userId": "p2",
+      "userName": "ThreadPlay",
+      "userHandle": "thread_play",
+      "userColor": "#EF4444",
+      "text": "@battle_dinghy b5b4",
+      "replyToId": "1773664777643",
+      "media": [],
+      "timestamp": "2026-03-16T18:00:00.000Z"
+    },
+    {
+      "id": "1773664777719",
+      "gameId": "bc1",
+      "userId": "bot1",
+      "userName": "Battle Dinghy",
+      "userHandle": "battle_dinghy",
+      "userColor": "#0891B2",
+      "text": "10/ \u2694\ufe0f Move 4: b5\u2192b4 \u2713\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!",
+      "replyToId": "1773664777682",
+      "media": [
+        "/boards/move_4.png"
+      ],
+      "timestamp": "2026-03-16T19:00:00.000Z"
+    },
+    {
+      "id": "1773664777809",
+      "gameId": "bc1",
+      "userId": "p1",
+      "userName": "The Mayor",
+      "userHandle": "TheMayorYOLO",
+      "userColor": "#8B5CF6",
+      "text": "@battle_dinghy c2c3",
+      "replyToId": "1773664777719",
+      "media": [],
+      "timestamp": "2026-03-16T20:00:00.000Z"
+    },
+    {
+      "id": "1773664777920",
+      "gameId": "bc1",
+      "userId": "bot1",
+      "userName": "Battle Dinghy",
+      "userHandle": "battle_dinghy",
+      "userColor": "#0891B2",
+      "text": "12/ \u2694\ufe0f Move 5: c2\u2192c3 \u2713\n\nW:12 B:12\n\n@thread_play, make your move!",
+      "replyToId": "1773664777809",
+      "media": [
+        "/boards/move_5.png"
+      ],
+      "timestamp": "2026-03-16T21:00:00.000Z"
+    },
+    {
+      "id": "1773664777968",
+      "gameId": "bc1",
+      "userId": "p2",
+      "userName": "ThreadPlay",
+      "userHandle": "thread_play",
+      "userColor": "#EF4444",
+      "text": "@battle_dinghy c5c4",
+      "replyToId": "1773664777920",
+      "media": [],
+      "timestamp": "2026-03-16T22:00:00.000Z"
+    },
+    {
+      "id": "1773664778078",
+      "gameId": "bc1",
+      "userId": "bot1",
+      "userName": "Battle Dinghy",
+      "userHandle": "battle_dinghy",
+      "userColor": "#0891B2",
+      "text": "14/ \u2694\ufe0f Move 6: c5\u2192c4 \u2713\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!",
+      "replyToId": "1773664777968",
+      "media": [
+        "/boards/move_6.png"
+      ],
+      "timestamp": "2026-03-16T23:00:00.000Z"
+    }
+  ]
+}

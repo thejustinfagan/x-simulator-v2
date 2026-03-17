@@ -1,215 +1,112 @@
 {
   "games": [
     {
-      "id": "bc1",
+      "id": "1",
       "title": "Battle Chess",
       "tag": "BATTLE_CHESS",
-      "status": "Seed: BRNKBN",
-      "description": "6x6 Total Annihilation \u2014 Fischer Random"
+      "status": "Move 3",
+      "description": "Epic naval chess showdown"
+    },
+    {
+      "id": "2",
+      "title": "Thread Chess",
+      "tag": "THREAD_CHESS",
+      "status": "Opening",
+      "description": "Chess on X"
     }
   ],
   "users": [
     {
-      "id": "bot1",
-      "name": "Battle Dinghy",
-      "handle": "battle_dinghy",
-      "color": "#0891B2"
+      "id": "1",
+      "name": "Captain Hook",
+      "handle": "captainhook",
+      "color": "#E74C3C"
     },
     {
-      "id": "p1",
-      "name": "The Mayor",
-      "handle": "TheMayorYOLO",
-      "color": "#8B5CF6"
+      "id": "2",
+      "name": "Admiral Wave",
+      "handle": "admiralwave",
+      "color": "#3498DB"
     },
     {
-      "id": "p2",
-      "name": "ThreadPlay",
-      "handle": "thread_play",
-      "color": "#EF4444"
+      "id": "3",
+      "name": "GameMaster",
+      "handle": "gamemaster",
+      "color": "#F39C12"
     }
   ],
   "tweets": [
     {
-      "id": "1773664777049",
-      "gameId": "bc1",
-      "userId": "p1",
-      "userName": "The Mayor",
-      "userHandle": "TheMayorYOLO",
-      "userColor": "#8B5CF6",
-      "text": "Hey @thread_play I challenge you to a game of @battle_dinghy #battlechess",
+      "id": "100",
+      "gameId": "1",
+      "userId": "3",
+      "userName": "GameMaster",
+      "userHandle": "gamemaster",
+      "userColor": "#F39C12",
+      "text": "⚔️ BATTLE CHESS — Game #1\n\n@captainhook vs @admiralwave\n\nThe board is set. The pieces are moving.\nWho will claim victory on the high seas?\n\n#BattleChess #GameOn",
       "replyToId": null,
       "media": [],
-      "timestamp": "2026-03-16T10:00:00.000Z"
+      "timestamp": "2026-03-17T04:00:00.000Z"
     },
     {
-      "id": "1773664777227",
-      "gameId": "bc1",
-      "userId": "bot1",
-      "userName": "Battle Dinghy",
-      "userHandle": "battle_dinghy",
-      "userColor": "#0891B2",
-      "text": "2/ \u2694\ufe0f BATTLE CHESS Game #1\n\n6x6 Total Annihilation\nSeed: BRNKBN\n\n\u26aa White: @TheMayorYOLO\n\u26ab Black: @thread_play\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!\n\nFormat: e2e4",
-      "replyToId": "1773664777049",
-      "media": [
-        "/boards/move_0.png"
-      ],
-      "timestamp": "2026-03-16T11:00:00.000Z"
-    },
-    {
-      "id": "1773664777310",
-      "gameId": "bc1",
-      "userId": "p1",
-      "userName": "The Mayor",
-      "userHandle": "TheMayorYOLO",
-      "userColor": "#8B5CF6",
-      "text": "@battle_dinghy a2a3",
-      "replyToId": "1773664777227",
+      "id": "101",
+      "gameId": "1",
+      "userId": "1",
+      "userName": "Captain Hook",
+      "userHandle": "captainhook",
+      "userColor": "#E74C3C",
+      "text": "Move 1: Knight to F3 🐴\n\nOpening with the Réti — keeping my options open.\nYour move, @admiralwave. Choose wisely.",
+      "replyToId": "100",
       "media": [],
-      "timestamp": "2026-03-16T12:00:00.000Z"
+      "timestamp": "2026-03-17T04:05:00.000Z"
     },
     {
-      "id": "1773664777420",
-      "gameId": "bc1",
-      "userId": "bot1",
-      "userName": "Battle Dinghy",
-      "userHandle": "battle_dinghy",
-      "userColor": "#0891B2",
-      "text": "4/ \u2694\ufe0f Move 1: a2\u2192a3 \u2713\n\nW:12 B:12\n\n@thread_play, make your move!",
-      "replyToId": "1773664777310",
-      "media": [
-        "/boards/move_1.png"
-      ],
-      "timestamp": "2026-03-16T13:00:00.000Z"
-    },
-    {
-      "id": "1773664777502",
-      "gameId": "bc1",
-      "userId": "p2",
-      "userName": "ThreadPlay",
-      "userHandle": "thread_play",
-      "userColor": "#EF4444",
-      "text": "@battle_dinghy a5a4",
-      "replyToId": "1773664777420",
+      "id": "102",
+      "gameId": "1",
+      "userId": "2",
+      "userName": "Admiral Wave",
+      "userHandle": "admiralwave",
+      "userColor": "#3498DB",
+      "text": "Move 1: Pawn to D5 ♟️\n\nClassic response. Controlling the center.\nLet's see if your knight can handle what's coming, @captainhook 🌊",
+      "replyToId": "101",
       "media": [],
-      "timestamp": "2026-03-16T14:00:00.000Z"
+      "timestamp": "2026-03-17T04:10:00.000Z"
     },
     {
-      "id": "1773664777570",
-      "gameId": "bc1",
-      "userId": "bot1",
-      "userName": "Battle Dinghy",
-      "userHandle": "battle_dinghy",
-      "userColor": "#0891B2",
-      "text": "6/ \u2694\ufe0f Move 2: a5\u2192a4 \u2713\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!",
-      "replyToId": "1773664777502",
-      "media": [
-        "/boards/move_2.png"
-      ],
-      "timestamp": "2026-03-16T15:00:00.000Z"
-    },
-    {
-      "id": "1773664777609",
-      "gameId": "bc1",
-      "userId": "p1",
-      "userName": "The Mayor",
-      "userHandle": "TheMayorYOLO",
-      "userColor": "#8B5CF6",
-      "text": "@battle_dinghy b2b3",
-      "replyToId": "1773664777570",
+      "id": "103",
+      "gameId": "1",
+      "userId": "3",
+      "userName": "GameMaster",
+      "userHandle": "gamemaster",
+      "userColor": "#F39C12",
+      "text": "📊 After Move 1:\n\nPosition evaluation: Equal (0.0)\nTension building in the center.\n\nBoth players playing it safe... for now. 👀\n\n#BattleChess",
+      "replyToId": "102",
       "media": [],
-      "timestamp": "2026-03-16T16:00:00.000Z"
+      "timestamp": "2026-03-17T04:12:00.000Z"
     },
     {
-      "id": "1773664777643",
-      "gameId": "bc1",
-      "userId": "bot1",
-      "userName": "Battle Dinghy",
-      "userHandle": "battle_dinghy",
-      "userColor": "#0891B2",
-      "text": "8/ \u2694\ufe0f Move 3: b2\u2192b3 \u2713\n\nW:12 B:12\n\n@thread_play, make your move!",
-      "replyToId": "1773664777609",
-      "media": [
-        "/boards/move_3.png"
-      ],
-      "timestamp": "2026-03-16T17:00:00.000Z"
-    },
-    {
-      "id": "1773664777682",
-      "gameId": "bc1",
-      "userId": "p2",
-      "userName": "ThreadPlay",
-      "userHandle": "thread_play",
-      "userColor": "#EF4444",
-      "text": "@battle_dinghy b5b4",
-      "replyToId": "1773664777643",
+      "id": "104",
+      "gameId": "1",
+      "userId": "1",
+      "userName": "Captain Hook",
+      "userHandle": "captainhook",
+      "userColor": "#E74C3C",
+      "text": "Move 2: Pawn to C4 ⚡\n\nThe English Attack!\nStriking at the center. This is where it gets interesting.\n\nYour d5 pawn is under pressure, @admiralwave",
+      "replyToId": "103",
       "media": [],
-      "timestamp": "2026-03-16T18:00:00.000Z"
+      "timestamp": "2026-03-17T04:20:00.000Z"
     },
     {
-      "id": "1773664777719",
-      "gameId": "bc1",
-      "userId": "bot1",
-      "userName": "Battle Dinghy",
-      "userHandle": "battle_dinghy",
-      "userColor": "#0891B2",
-      "text": "10/ \u2694\ufe0f Move 4: b5\u2192b4 \u2713\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!",
-      "replyToId": "1773664777682",
-      "media": [
-        "/boards/move_4.png"
-      ],
-      "timestamp": "2026-03-16T19:00:00.000Z"
-    },
-    {
-      "id": "1773664777809",
-      "gameId": "bc1",
-      "userId": "p1",
-      "userName": "The Mayor",
-      "userHandle": "TheMayorYOLO",
-      "userColor": "#8B5CF6",
-      "text": "@battle_dinghy c2c3",
-      "replyToId": "1773664777719",
+      "id": "105",
+      "gameId": "1",
+      "userId": "2",
+      "userName": "Admiral Wave",
+      "userHandle": "admiralwave",
+      "userColor": "#3498DB",
+      "text": "Move 2: Pawn to E6 🛡️\n\nSolid. Building a fortress.\nYou can have the flank — I'll take the center.\n\n@captainhook your English won't work on me 🏴‍☠️",
+      "replyToId": "104",
       "media": [],
-      "timestamp": "2026-03-16T20:00:00.000Z"
-    },
-    {
-      "id": "1773664777920",
-      "gameId": "bc1",
-      "userId": "bot1",
-      "userName": "Battle Dinghy",
-      "userHandle": "battle_dinghy",
-      "userColor": "#0891B2",
-      "text": "12/ \u2694\ufe0f Move 5: c2\u2192c3 \u2713\n\nW:12 B:12\n\n@thread_play, make your move!",
-      "replyToId": "1773664777809",
-      "media": [
-        "/boards/move_5.png"
-      ],
-      "timestamp": "2026-03-16T21:00:00.000Z"
-    },
-    {
-      "id": "1773664777968",
-      "gameId": "bc1",
-      "userId": "p2",
-      "userName": "ThreadPlay",
-      "userHandle": "thread_play",
-      "userColor": "#EF4444",
-      "text": "@battle_dinghy c5c4",
-      "replyToId": "1773664777920",
-      "media": [],
-      "timestamp": "2026-03-16T22:00:00.000Z"
-    },
-    {
-      "id": "1773664778078",
-      "gameId": "bc1",
-      "userId": "bot1",
-      "userName": "Battle Dinghy",
-      "userHandle": "battle_dinghy",
-      "userColor": "#0891B2",
-      "text": "14/ \u2694\ufe0f Move 6: c5\u2192c4 \u2713\n\nW:12 B:12\n\n@TheMayorYOLO, make your move!",
-      "replyToId": "1773664777968",
-      "media": [
-        "/boards/move_6.png"
-      ],
-      "timestamp": "2026-03-16T23:00:00.000Z"
+      "timestamp": "2026-03-17T04:25:00.000Z"
     }
   ]
 }

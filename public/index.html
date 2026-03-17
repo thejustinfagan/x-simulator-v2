@@ -3,139 +3,497 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>X Simulator v2</title>
+<title>X</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>𝕏</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:#0D1117;color:#F0F6FC;line-height:1.5}
-.top-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#161B22;border-bottom:1px solid #30363D;position:sticky;top:0;z-index:100}
-.top-bar-left{display:flex;align-items:center;gap:12px}
-.logo{width:36px;height:36px;background:#0E7490;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
-.top-title{font-weight:700;font-size:18px}
-.version-badge{font-size:12px;color:#8B949E;font-weight:400}
-.top-subtitle{font-size:12px;color:#8B949E}
-.layout{display:flex;gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}
-.sidebar{width:300px;flex-shrink:0}
-.center{flex:1;min-width:0}
-.section{background:#161B22;border-radius:12px;padding:16px;margin-bottom:16px}
-.section-header{font-weight:700;font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.badge{background:#0E7490;color:#fff;font-size:12px;font-weight:600;min-width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
-.game-card{background:#0D1B2A;border:1px solid #1C3A4A;border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;transition:border-color .2s}
-.game-card:hover,.game-card.active{border-color:#2DD4BF}
-.game-tag{display:inline-block;background:#0E4A5C;color:#2DD4BF;font-size:10px;font-weight:600;text-transform:uppercase;padding:2px 8px;border-radius:9999px;margin-bottom:4px}
-.game-name{font-weight:700;font-size:14px}
-.game-desc{font-size:12px;color:#8B949E}
-.user-card{background:#0D1B2A;border:1px solid #1C3A4A;border-radius:8px;padding:12px;margin-bottom:8px;text-align:center}
-.avatar{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
-.user-name{font-weight:700;font-size:14px}
-.user-handle{font-size:12px;color:#8B949E}
-.form-group{margin-bottom:8px}
-.form-group label{display:block;font-size:12px;color:#8B949E;margin-bottom:4px}
-.form-group input,.form-group textarea,.select-dark{width:100%;padding:10px 12px;background:#0D1117;border:1px solid #30363D;border-radius:6px;color:#F0F6FC;font-size:14px;font-family:inherit}
-.form-row{display:flex;gap:8px}
-.form-row .form-group{flex:1}
-.btn-primary{background:#0D9488;color:#fff;font-weight:700;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;width:100%}
-.btn-primary:hover{background:#14B8A6}
-.btn-outline{background:transparent;color:#2DD4BF;border:1px solid #30363D;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:13px}
-.btn-accent{background:#0891B2;color:#fff;font-weight:700;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:14px}
-.post-area{background:#161B22;border-radius:12px;padding:16px;margin-bottom:16px}
-.post-area label{font-size:13px;color:#8B949E;margin-bottom:4px;display:block}
-.post-area textarea{width:100%;min-height:100px;resize:vertical;background:#0D1117;border:1px solid #30363D;border-radius:8px;padding:12px;color:#F0F6FC;font-size:14px;font-family:inherit;margin-bottom:8px}
-.post-actions{display:flex;justify-content:space-between}
-.reply-indicator{font-size:12px;color:#8B949E;margin-top:8px}.reply-indicator span{color:#2DD4BF}
-.tweet-card{background:#111827;border-left:4px solid #06B6D4;border-radius:0 8px 8px 0;padding:16px;margin-bottom:12px}
-.tweet-header{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.tweet-header .avatar{width:36px;height:36px;font-size:14px;flex-shrink:0}
-.tweet-name-col{flex:1}
-.tweet-name{font-weight:700;font-size:14px}
-.tweet-handle{font-size:12px;color:#8B949E}
-.tweet-time{font-size:12px;color:#8B949E}
-.tweet-reply-to{font-size:12px;color:#8B949E;margin-bottom:4px}.tweet-reply-to .mention{color:#2DD4BF}
-.tweet-body{font-size:14px;white-space:pre-wrap;word-wrap:break-word;margin-bottom:8px}.tweet-body .mention{color:#2DD4BF}
-.tweet-media{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.tweet-media img{max-height:200px;border-radius:6px}
-.tweet-footer{display:flex;justify-content:space-between;align-items:center}
-.tweet-tag{display:inline-block;background:#0E4A5C;color:#2DD4BF;font-size:10px;font-weight:600;text-transform:uppercase;padding:2px 8px;border-radius:9999px}
-.tweet-reply-btn{background:transparent;color:#8B949E;border:1px solid #30363D;padding:4px 12px;border-radius:6px;cursor:pointer;font-size:12px}
-.tweet-reply-btn:hover{color:#2DD4BF;border-color:#2DD4BF}
-.empty-card{background:#0D1B2A;border:1px solid #1C3A4A;border-radius:8px;padding:16px;color:#8B949E;font-size:14px;margin-bottom:12px}
-@media(max-width:1100px){.right-sidebar{display:none}}
-@media(max-width:800px){.left-sidebar{display:none}.layout{padding:8px}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#000;color:#E7E9EA;line-height:1.4;overflow-y:scroll}
+a{color:#1D9BF0;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.app{display:flex;max-width:1265px;margin:0 auto}
+.left-nav{width:275px;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:0 12px;border-right:1px solid #2F3336}
+.main-col{flex:1;max-width:600px;border-right:1px solid #2F3336;min-height:100vh}
+.right-col{width:350px;flex-shrink:0;padding:0 32px}
+
+/* Left Nav */
+.nav-logo{padding:12px;margin-bottom:4px}
+.nav-logo svg{width:28px;height:28px;fill:#E7E9EA}
+.nav-item{display:flex;align-items:center;gap:20px;padding:12px;border-radius:9999px;font-size:20px;color:#E7E9EA;cursor:pointer;transition:background .2s}
+.nav-item:hover{background:#181818}
+.nav-item.active{font-weight:700}
+.nav-item svg{width:26px;height:26px;fill:#E7E9EA}
+.nav-label{font-size:20px}
+.post-btn{background:#1D9BF0;color:#fff;font-weight:700;border:none;padding:16px 0;border-radius:9999px;font-size:17px;width:100%;cursor:pointer;margin-top:16px}
+.post-btn:hover{background:#1A8CD8}
+.nav-profile{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9999px;cursor:pointer;margin-top:auto;margin-bottom:12px}
+.nav-profile:hover{background:#181818}
+
+/* Header */
+.main-header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.65);backdrop-filter:blur(12px);border-bottom:1px solid #2F3336;padding:0}
+.main-header-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.main-header-title{font-weight:700;font-size:20px}
+.header-tabs{display:flex}
+.header-tab{flex:1;text-align:center;padding:16px 0;color:#71767B;font-weight:500;cursor:pointer;position:relative;font-size:15px;transition:background .2s}
+.header-tab:hover{background:#181818}
+.header-tab.active{color:#E7E9EA;font-weight:700}
+.header-tab.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:56px;height:4px;background:#1D9BF0;border-radius:9999px}
+
+/* Compose */
+.compose-area{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #2F3336}
+.compose-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0}
+.compose-right{flex:1;display:flex;flex-direction:column}
+.compose-input{background:transparent;border:none;color:#E7E9EA;font-size:20px;font-family:inherit;resize:none;min-height:52px;outline:none;padding:12px 0}
+.compose-input::placeholder{color:#71767B}
+.compose-toolbar{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #2F3336;padding-top:12px;margin-top:4px}
+.compose-tools{display:flex;gap:4px}
+.compose-tools button{background:transparent;border:none;padding:8px;border-radius:50%;cursor:pointer;color:#1D9BF0}
+.compose-tools button:hover{background:rgba(29,155,240,.1)}
+.compose-tools svg{width:20px;height:20px;fill:#1D9BF0}
+.compose-submit{background:#1D9BF0;color:#fff;font-weight:700;border:none;padding:8px 16px;border-radius:9999px;font-size:15px;cursor:pointer;opacity:0.5}
+.compose-submit.ready{opacity:1}
+.compose-submit:hover{background:#1A8CD8}
+.compose-reply-bar{font-size:13px;color:#71767B;padding:4px 0}
+.compose-reply-bar span{color:#1D9BF0}
+
+/* Compose user selector */
+.compose-user-select{display:flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid #2F3336;border-radius:9999px;font-size:13px;color:#1D9BF0;cursor:pointer;width:fit-content;margin-bottom:4px}
+.compose-user-select:hover{background:rgba(29,155,240,.1)}
+
+/* Tweet card */
+.tweet{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #2F3336;cursor:pointer;transition:background .2s}
+.tweet:hover{background:#080808}
+.tweet-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:40px}
+.tweet-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#fff}
+.thread-line{width:2px;background:#2F3336;flex:1;margin-top:4px;min-height:0}
+.tweet-right{flex:1;min-width:0}
+.tweet-header-row{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:hidden}
+.tweet-display-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tweet-verified{width:18px;height:18px;flex-shrink:0}
+.tweet-handle-text{color:#71767B;font-size:15px;white-space:nowrap}
+.tweet-separator{color:#71767B;font-size:15px;padding:0 1px}
+.tweet-timestamp{color:#71767B;font-size:15px;white-space:nowrap}
+.tweet-more{margin-left:auto;color:#71767B;width:18px;height:18px;padding:4px;border-radius:50%;cursor:pointer;flex-shrink:0}
+.tweet-more:hover{background:rgba(29,155,240,.1);color:#1D9BF0}
+.tweet-reply-context{color:#71767B;font-size:13px;margin-bottom:4px}
+.tweet-reply-context a{color:#1D9BF0}
+.tweet-body{font-size:15px;white-space:pre-wrap;word-wrap:break-word;margin:4px 0;line-height:1.5}
+.tweet-body .mention{color:#1D9BF0}
+.tweet-body .hashtag{color:#1D9BF0}
+.tweet-media-grid{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid #2F3336}
+.tweet-media-grid img{width:100%;display:block;max-height:510px;object-fit:cover}
+.tweet-game-tag{display:inline-block;margin-top:8px;background:rgba(29,155,240,.1);color:#1D9BF0;font-size:13px;font-weight:500;padding:2px 10px;border-radius:9999px}
+
+/* Engagement bar */
+.engagement-bar{display:flex;justify-content:space-between;max-width:425px;margin-top:12px}
+.engage-btn{display:flex;align-items:center;gap:4px;color:#71767B;font-size:13px;cursor:pointer;padding:8px;margin:-8px;border-radius:50%;transition:all .15s}
+.engage-btn svg{width:18px;height:18px;fill:currentColor}
+.engage-btn.reply:hover{color:#1D9BF0}
+.engage-btn.reply:hover svg{fill:#1D9BF0}
+.engage-btn.repost:hover{color:#00BA7C}
+.engage-btn.repost:hover svg{fill:#00BA7C}
+.engage-btn.like:hover{color:#F91880}
+.engage-btn.like:hover svg{fill:#F91880}
+.engage-btn.views{color:#71767B}
+.engage-btn.bookmark:hover{color:#1D9BF0}
+.engage-btn.share:hover{color:#1D9BF0}
+
+/* Right sidebar */
+.search-box{position:sticky;top:8px;z-index:10;margin:8px 0 16px}
+.search-input{width:100%;background:#202327;border:1px solid transparent;border-radius:9999px;padding:12px 20px 12px 44px;color:#E7E9EA;font-size:15px;outline:none;font-family:inherit}
+.search-input:focus{border-color:#1D9BF0;background:#000}
+.search-input::placeholder{color:#71767B}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:#71767B}
+.right-panel{background:#16181C;border-radius:16px;margin-bottom:16px;overflow:hidden}
+.right-panel-header{font-weight:800;font-size:20px;padding:12px 16px}
+.right-panel-item{padding:12px 16px;border-top:1px solid #2F3336;cursor:pointer;transition:background .2s}
+.right-panel-item:hover{background:#1D1F23}
+.right-panel-footer{padding:12px 16px;border-top:1px solid #2F3336;color:#1D9BF0;font-size:15px;cursor:pointer}
+.right-panel-footer:hover{background:#1D1F23}
+
+/* Game card in sidebar */
+.game-sidebar-card{padding:12px 16px;border-top:1px solid #2F3336;cursor:pointer;transition:background .2s}
+.game-sidebar-card:hover{background:#1D1F23}
+.game-sidebar-card.active{background:#1D1F23}
+.game-sidebar-tag{font-size:13px;color:#71767B}
+.game-sidebar-title{font-weight:700;font-size:15px;margin-top:2px}
+.game-sidebar-status{font-size:13px;color:#71767B;margin-top:2px}
+
+/* User card in sidebar */
+.user-sidebar-card{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #2F3336}
+.user-sidebar-info{flex:1}
+.user-sidebar-name{font-weight:700;font-size:15px}
+.user-sidebar-handle{font-size:13px;color:#71767B}
+.follow-btn{background:#EFF3F4;color:#0F1419;font-weight:700;border:none;padding:6px 16px;border-radius:9999px;font-size:14px;cursor:pointer}
+.follow-btn:hover{background:#D7DBDC}
+
+/* Admin panel (collapsible) */
+.admin-toggle{background:#16181C;border-radius:16px;margin-bottom:16px;overflow:hidden}
+.admin-toggle-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;cursor:pointer;font-weight:700;font-size:15px}
+.admin-toggle-header:hover{background:#1D1F23}
+.admin-toggle-body{padding:0 16px 16px;display:none}
+.admin-toggle-body.open{display:block}
+.admin-input{width:100%;background:#000;border:1px solid #2F3336;border-radius:4px;padding:8px 12px;color:#E7E9EA;font-size:14px;font-family:inherit;margin-bottom:8px}
+.admin-input:focus{border-color:#1D9BF0;outline:none}
+.admin-row{display:flex;gap:8px}
+.admin-row .admin-input{flex:1}
+.admin-btn{background:#1D9BF0;color:#fff;font-weight:700;border:none;padding:8px 16px;border-radius:9999px;font-size:14px;cursor:pointer;width:100%}
+.admin-btn:hover{background:#1A8CD8}
+.admin-label{font-size:12px;color:#71767B;margin-bottom:4px;display:block}
+
+/* Responsive */
+@media(max-width:1280px){.right-col{display:none}}
+@media(max-width:1000px){.left-nav{width:72px}.nav-label,.post-btn span{display:none}.post-btn{padding:16px}}
+@media(max-width:500px){.left-nav{display:none}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:0}
+
+/* Show more in thread */
+.show-more-replies{padding:12px 16px;color:#1D9BF0;font-size:15px;cursor:pointer;border-bottom:1px solid #2F3336}
+.show-more-replies:hover{background:#080808}
 </style>
 </head>
 <body>
-<header class="top-bar">
-  <div class="top-bar-left">
-    <div class="logo">X</div>
-    <div><div class="top-title">X Simulator v2 <span class="version-badge">v13</span></div>
-    <div class="top-subtitle" id="headerSub">Loading...</div></div>
-  </div>
-  <div class="top-bar-right">
-    <button class="btn-outline" onclick="togglePanel('left')">Games + Users</button>
-    <button class="btn-outline" onclick="togglePanel('right')">DMs</button>
-  </div>
-</header>
-<div class="layout">
-  <aside class="sidebar left-sidebar" id="leftSidebar">
-    <div class="section">
-      <div class="section-header">Games <span class="badge" id="gamesCount">0</span></div>
-      <div id="gamesList"></div>
-      <div class="form-group"><label>Game title</label><input id="ngt" placeholder="Battle Chess"></div>
-      <div class="form-row"><div class="form-group"><label>Tag</label><input id="ngtag" placeholder="BATTLE_CHESS"></div>
-      <div class="form-group"><label>Status</label><input id="ngst" placeholder="Move 1"></div></div>
-      <button class="btn-primary" onclick="addGame()">Add game</button>
+<div class="app">
+  <!-- Left Navigation -->
+  <nav class="left-nav">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     </div>
-    <div class="section">
-      <div class="section-header">Users <span class="badge" id="usersCount">0</span></div>
-      <div id="usersList"></div>
-      <div class="form-group"><label>Display name</label><input id="nun" placeholder="Player"></div>
-      <div class="form-row"><div class="form-group"><label>Handle</label><input id="nuh" placeholder="player"></div>
-      <div class="form-group"><label>Color</label><input type="color" id="nuc" value="#3B82F6"></div></div>
-      <button class="btn-primary" onclick="addUser()">Add user</button>
+    <div class="nav-item active" onclick="showTab('foryou')">
+      <svg viewBox="0 0 24 24"><path d="M21.591 7.146L12.52 1.157c-.316-.21-.724-.21-1.04 0l-9.071 5.99c-.26.173-.409.456-.409.757v13.183c0 .502.418.913.929.913h6.638c.511 0 .929-.41.929-.913v-7.075h3.008v7.075c0 .502.418.913.929.913h6.638c.511 0 .929-.41.929-.913V7.904c0-.301-.158-.584-.408-.758z"/></svg>
+      <span class="nav-label">Home</span>
     </div>
-  </aside>
-  <main class="center">
-    <div class="post-area">
-      <label>Posting as</label><select id="postAs" class="select-dark"></select>
-      <textarea id="postText" placeholder="Narrate the next move, rule, or plot twist..."></textarea>
-      <div class="post-actions"><button class="btn-outline" onclick="clearReply()">Clear reply</button><button class="btn-accent" onclick="postUpdate()">Post update</button></div>
-      <div id="replyInd" class="reply-indicator" style="display:none">Replying to <span id="replyName"></span></div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"/></svg>
+      <span class="nav-label">Explore</span>
     </div>
-    <div class="section-header">Timeline <span class="badge" id="tlCount">0</span></div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M19.993 9.042C19.48 5.017 16.054 2 11.996 2 7.47 2 3.69 5.78 3.69 10.305c0 .776.1 1.53.287 2.248l.053.186-.066.18c-.477 1.29-.755 2.498-.83 3.594-.073 1.032.078 1.88.476 2.467.426.63 1.04.848 1.656.848.673 0 1.418-.274 2.194-.77l.087-.055.095.03c1.164.378 2.436.59 3.774.647a2.002 2.002 0 001.586.808c.064 0 .126-.003.188-.008a2 2 0 001.613-1.46c2.684-.476 4.834-2.125 5.856-4.46.472-.93.762-1.96.86-3.062l.007-.09-.025-.085c-.147-.5-.316-.947-.511-1.33z"/></svg>
+      <span class="nav-label">Notifications</span>
+    </div>
+    <button class="post-btn" onclick="document.getElementById('postText').focus()"><span>Post</span>+</button>
+    <div class="nav-profile" id="navProfile" onclick="cyclePostUser()">
+      <div class="tweet-avatar" id="navAvatar" style="width:36px;height:36px;font-size:14px;background:#1D9BF0">?</div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-col">
+    <div class="main-header">
+      <div class="main-header-top">
+        <div class="main-header-title" id="mainTitle">Home</div>
+      </div>
+      <div class="header-tabs">
+        <div class="header-tab active" id="tabForYou" onclick="showTab('foryou')">For you</div>
+        <div class="header-tab" id="tabFollowing" onclick="showTab('following')">Following</div>
+      </div>
+    </div>
+
+    <!-- Compose -->
+    <div class="compose-area">
+      <div class="tweet-avatar compose-avatar" id="composeAvatar" style="background:#1D9BF0" onclick="cyclePostUser()">?</div>
+      <div class="compose-right">
+        <div class="compose-user-select" id="composeUserSelect" onclick="cyclePostUser()">
+          <span id="composeUserLabel">Select user</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#1D9BF0"><path d="M3.543 8.86l7.72 8.327c.404.436 1.07.436 1.474 0l7.72-8.327c.552-.596.1-1.527-.737-1.527H4.28c-.837 0-1.29.93-.737 1.527z"/></svg>
+        </div>
+        <div class="compose-reply-bar" id="composeReplyBar" style="display:none">
+          Replying to <span id="composeReplyTo"></span>
+          <span style="color:#1D9BF0;cursor:pointer;margin-left:8px" onclick="clearReply()">✕</span>
+        </div>
+        <textarea class="compose-input" id="postText" placeholder="What is happening?!" oninput="updateComposeBtn()"></textarea>
+        <div class="compose-toolbar">
+          <div class="compose-tools">
+            <button title="Media"><svg viewBox="0 0 24 24"><path d="M3 5.5C3 4.119 4.119 3 5.5 3h13C19.881 3 21 4.119 21 5.5v13c0 1.381-1.119 2.5-2.5 2.5h-13C4.119 21 3 19.881 3 18.5v-13zM5.5 5c-.276 0-.5.224-.5.5v9.086l3.293-3.293c.39-.39 1.024-.39 1.414 0L13 14.586l1.293-1.293c.39-.39 1.024-.39 1.414 0L19 16.586V5.5c0-.276-.224-.5-.5-.5h-13zM19 18.414l-3.293-3.293L14.414 16.414l-3.707-3.707L5 18.414V18.5c0 .276.224.5.5.5h13c.276 0 .5-.224.5-.5v-.086zM9.5 7C8.119 7 7 8.119 7 9.5S8.119 12 9.5 12 12 10.881 12 9.5 10.881 7 9.5 7z"/></svg></button>
+            <button title="GIF"><svg viewBox="0 0 24 24"><path d="M3 5.5C3 4.119 4.12 3 5.5 3h13C19.88 3 21 4.119 21 5.5v13c0 1.381-1.12 2.5-2.5 2.5h-13C4.12 21 3 19.881 3 18.5v-13zM5.5 5c-.28 0-.5.224-.5.5v13c0 .276.22.5.5.5h13c.28 0 .5-.224.5-.5v-13c0-.276-.22-.5-.5-.5h-13zM18 10.711V9.25h-3.74v5.5h1.44v-1.719h1.7V11.57h-1.7v-.859H18zM11.79 9.25h1.44v5.5h-1.44v-5.5zm-3.07 1.375c.34 0 .77.172 1.02.43l1.03-.86c-.51-.601-1.28-.945-2.05-.945C7.19 9.25 6 10.453 6 12s1.19 2.75 2.72 2.75c.85 0 1.54-.344 2.05-.945v-2.149H8.38v1.032H9.4v.515c-.17.086-.42.172-.68.172-.93 0-1.37-.773-1.37-1.375s.44-1.375 1.37-1.375z"/></svg></button>
+            <button title="Emoji"><svg viewBox="0 0 24 24"><path d="M8 9.5C8 8.119 8.672 7 9.5 7S11 8.119 11 9.5 10.328 12 9.5 12 8 10.881 8 9.5zm6.5 2.5c.828 0 1.5-1.119 1.5-2.5S15.328 7 14.5 7 13 8.119 13 9.5s.672 2.5 1.5 2.5zM12 16c-2.224 0-3.021-2.227-3.051-2.316l-1.897.633c.05.15 1.271 3.684 4.949 3.684s4.898-3.533 4.949-3.684l-1.896-.638c-.033.095-.83 2.322-3.054 2.322zm10.25-4.001c0 5.652-4.598 10.25-10.25 10.25S1.75 17.652 1.75 12 6.348 1.75 12 1.75 22.25 6.348 22.25 12zm-2 0c0-4.549-3.701-8.25-8.25-8.25S3.75 7.451 3.75 12s3.701 8.25 8.25 8.25 8.25-3.701 8.25-8.25z"/></svg></button>
+          </div>
+          <button class="compose-submit" id="composeBtn" onclick="postUpdate()">Post</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
     <div id="timeline"></div>
-  </main>
-  <aside class="sidebar right-sidebar" id="rightSidebar">
-    <div class="section">
-      <div class="section-header">Direct Messages <span class="badge">0</span></div>
-      <div class="empty-card">No DM threads yet.</div>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="right-col">
+    <div class="search-box" style="position:relative">
+      <svg class="search-icon" viewBox="0 0 24 24"><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"/></svg>
+      <input class="search-input" placeholder="Search">
     </div>
-  </aside>
+
+    <!-- Games Panel -->
+    <div class="right-panel" id="gamesPanel">
+      <div class="right-panel-header">Active Games</div>
+      <div id="gamesList"></div>
+      <div class="right-panel-footer" onclick="toggleAdmin('gameAdmin')">+ New Game</div>
+    </div>
+
+    <!-- Game Admin (hidden) -->
+    <div class="admin-toggle" id="gameAdmin" style="display:none">
+      <div class="admin-toggle-body open">
+        <label class="admin-label">Game title</label>
+        <input class="admin-input" id="ngt" placeholder="Battle Chess">
+        <div class="admin-row">
+          <div><label class="admin-label">Tag</label><input class="admin-input" id="ngtag" placeholder="BATTLE_CHESS"></div>
+          <div><label class="admin-label">Status</label><input class="admin-input" id="ngst" placeholder="Move 1"></div>
+        </div>
+        <button class="admin-btn" onclick="addGame()">Create Game</button>
+      </div>
+    </div>
+
+    <!-- Users Panel -->
+    <div class="right-panel" id="usersPanel">
+      <div class="right-panel-header">Players</div>
+      <div id="usersList"></div>
+      <div class="right-panel-footer" onclick="toggleAdmin('userAdmin')">+ Add Player</div>
+    </div>
+
+    <!-- User Admin (hidden) -->
+    <div class="admin-toggle" id="userAdmin" style="display:none">
+      <div class="admin-toggle-body open">
+        <label class="admin-label">Display name</label>
+        <input class="admin-input" id="nun" placeholder="Captain Hook">
+        <div class="admin-row">
+          <div><label class="admin-label">Handle</label><input class="admin-input" id="nuh" placeholder="captainhook"></div>
+          <div><label class="admin-label">Color</label><input type="color" class="admin-input" id="nuc" value="#1D9BF0" style="padding:4px;height:38px"></div>
+        </div>
+        <button class="admin-btn" onclick="addUser()">Add Player</button>
+      </div>
+    </div>
+
+    <!-- Simulator Info -->
+    <div class="right-panel">
+      <div class="right-panel-header">X Simulator v2</div>
+      <div style="padding:12px 16px;color:#71767B;font-size:13px;border-top:1px solid #2F3336">
+        Pixel-perfect game thread simulator. Create games, add players, post moves — see exactly how it'll look on X.
+      </div>
+    </div>
+  </div>
 </div>
+
 <script>
-let S={games:[],users:[],tweets:[]},gi=0,rid=null;
-async function init(){try{const r=await fetch('/api/store');const d=await r.json();if(d&&d.games)S=d}catch(e){}render()}
-async function save(){await fetch('/api/store',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)})}
-function render(){rGames();rUsers();rTL();rPostAs();
-document.getElementById('gamesCount').textContent=S.games.length;
-document.getElementById('usersCount').textContent=S.users.length;
-const g=S.games[gi];document.getElementById('headerSub').textContent=g?`${g.tag} · ${g.title}`:'No games';
-document.getElementById('tlCount').textContent=getTweets().length}
-function rGames(){document.getElementById('gamesList').innerHTML=S.games.map((g,i)=>`<div class="game-card ${i===gi?'active':''}" onclick="gi=${i};render()"><span class="game-tag">${esc(g.tag)}</span><div class="game-name">${esc(g.title)}</div><div class="game-desc">${esc(g.description||'')}</div></div>`).join('')}
-function rUsers(){document.getElementById('usersList').innerHTML=S.users.map(u=>`<div class="user-card"><div class="avatar" style="background:${u.color||'#3B82F6'}">${(u.name||'?')[0].toUpperCase()}</div><div class="user-name">${esc(u.name)}</div><div class="user-handle">@${esc(u.handle)}</div></div>`).join('')}
-function rPostAs(){document.getElementById('postAs').innerHTML=S.users.map(u=>`<option value="${u.id}">${esc(u.name)} (@${esc(u.handle)})</option>`).join('')}
-function getTweets(){const g=S.games[gi];return g?S.tweets.filter(t=>t.gameId===g.id):S.tweets}
-function rTL(){const tw=getTweets();const el=document.getElementById('timeline');
-if(!tw.length){el.innerHTML='<div class="empty-card">No tweets yet.</div>';return}
-el.innerHTML=tw.map(t=>{const rt=t.replyToId?S.tweets.find(r=>r.id===t.replyToId):null;
-const g=S.games.find(g=>g.id===t.gameId);
-return`<div class="tweet-card"><div class="tweet-header"><div class="avatar" style="background:${t.userColor||'#3B82F6'}">${(t.userName||'?')[0].toUpperCase()}</div><div class="tweet-name-col"><div class="tweet-name">${esc(t.userName)}</div><div class="tweet-handle">@${esc(t.userHandle)}</div></div><div class="tweet-time">${ago(t.timestamp)}</div></div>${rt?`<div class="tweet-reply-to">Replying to <span class="mention">@${esc(rt.userHandle)}</span></div>`:''}<div class="tweet-body">${hl(esc(t.text))}</div>${t.media&&t.media.length?`<div class="tweet-media">${t.media.map(m=>`<img src="${m}" alt="media">`).join('')}</div>`:''}<div class="tweet-footer">${g?`<span class="tweet-tag">${esc(g.tag)}</span>`:'<span></span>'}<button class="tweet-reply-btn" onclick="setReply('${t.id}')">Reply</button></div></div>`}).join('')}
-function addGame(){const t=document.getElementById('ngt').value.trim(),tag=document.getElementById('ngtag').value.trim(),st=document.getElementById('ngst').value.trim();if(!t||!tag)return;S.games.push({id:Date.now().toString(),title:t,tag,status:st,description:''});document.getElementById('ngt').value='';document.getElementById('ngtag').value='';document.getElementById('ngst').value='';save();render()}
-function addUser(){const n=document.getElementById('nun').value.trim(),h=document.getElementById('nuh').value.trim(),c=document.getElementById('nuc').value;if(!n||!h)return;S.users.push({id:Date.now().toString(),name:n,handle:h,color:c});document.getElementById('nun').value='';document.getElementById('nuh').value='';save();render()}
-function postUpdate(){const txt=document.getElementById('postText').value.trim(),uid=document.getElementById('postAs').value,u=S.users.find(x=>x.id===uid);if(!txt||!u)return;const g=S.games[gi];S.tweets.push({id:Date.now().toString(),gameId:g?g.id:null,userId:u.id,userName:u.name,userHandle:u.handle,userColor:u.color,text:txt,replyToId:rid,media:[],timestamp:new Date().toISOString()});document.getElementById('postText').value='';clearReply();save();render()}
-function setReply(id){const t=S.tweets.find(x=>x.id===id);if(!t)return;rid=id;document.getElementById('replyInd').style.display='block';document.getElementById('replyName').textContent='@'+t.userHandle}
-function clearReply(){rid=null;document.getElementById('replyInd').style.display='none'}
+let S={games:[],users:[],tweets:[]}, gi=0, rid=null, postUserIdx=0;
+
+async function init(){
+  try{const r=await fetch('/api/store');const d=await r.json();if(d&&d.games)S=d}catch(e){}
+  render();
+}
+
+async function save(){
+  await fetch('/api/store',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)});
+}
+
+function render(){
+  renderGames(); renderUsers(); renderTimeline(); updateComposeUser();
+}
+
+function renderGames(){
+  const el=document.getElementById('gamesList');
+  if(!S.games.length){el.innerHTML='<div style="padding:12px 16px;color:#71767B;font-size:14px">No games yet</div>';return}
+  el.innerHTML=S.games.map((g,i)=>`
+    <div class="game-sidebar-card ${i===gi?'active':''}" onclick="gi=${i};render()">
+      <div class="game-sidebar-tag">${esc(g.tag)} · ${esc(g.status||'Active')}</div>
+      <div class="game-sidebar-title">${esc(g.title)}</div>
+    </div>
+  `).join('');
+}
+
+function renderUsers(){
+  const el=document.getElementById('usersList');
+  if(!S.users.length){el.innerHTML='<div style="padding:12px 16px;color:#71767B;font-size:14px">No players yet</div>';return}
+  el.innerHTML=S.users.map(u=>`
+    <div class="user-sidebar-card">
+      <div class="tweet-avatar" style="width:40px;height:40px;background:${u.color||'#1D9BF0'}">${(u.name||'?')[0].toUpperCase()}</div>
+      <div class="user-sidebar-info">
+        <div class="user-sidebar-name">${esc(u.name)}</div>
+        <div class="user-sidebar-handle">@${esc(u.handle)}</div>
+      </div>
+      <button class="follow-btn">Following</button>
+    </div>
+  `).join('');
+}
+
+function getTweets(){
+  const g=S.games[gi];
+  return g ? S.tweets.filter(t=>t.gameId===g.id) : S.tweets;
+}
+
+function renderTimeline(){
+  const tw=getTweets();
+  const el=document.getElementById('timeline');
+  if(!tw.length){
+    el.innerHTML='<div style="padding:40px 16px;text-align:center;color:#71767B;font-size:15px">No posts yet. Create a game and start posting!</div>';
+    return;
+  }
+
+  // Build reply chain awareness
+  const tweetMap = {};
+  tw.forEach(t => tweetMap[t.id] = t);
+
+  el.innerHTML=tw.map((t,idx)=>{
+    const replyTo = t.replyToId ? tweetMap[t.replyToId] : null;
+    const hasReplyBelow = tw.some((other,oi) => oi > idx && other.replyToId === t.id);
+    const g = S.games.find(g=>g.id===t.gameId);
+    const fakeViews = Math.floor(Math.random()*50+5)+'K';
+    const fakeLikes = Math.floor(Math.random()*200+10);
+    const fakeReposts = Math.floor(Math.random()*30+1);
+    const fakeReplies = Math.floor(Math.random()*15+1);
+
+    return `
+    <div class="tweet" onclick="setReply('${t.id}')">
+      <div class="tweet-left">
+        <div class="tweet-avatar" style="background:${t.userColor||'#1D9BF0'}">${(t.userName||'?')[0].toUpperCase()}</div>
+        ${hasReplyBelow ? '<div class="thread-line"></div>' : ''}
+      </div>
+      <div class="tweet-right">
+        ${replyTo ? `<div class="tweet-reply-context">Replying to <a>@${esc(replyTo.userHandle)}</a></div>` : ''}
+        <div class="tweet-header-row">
+          <span class="tweet-display-name">${esc(t.userName)}</span>
+          <svg class="tweet-verified" viewBox="0 0 22 22" fill="#1D9BF0"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.855-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.69-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.636.433 1.221.878 1.69.47.446 1.055.752 1.69.883.635.13 1.294.083 1.902-.143.271.586.702 1.084 1.24 1.438s1.167.55 1.813.569c.647-.02 1.277-.216 1.818-.57s.972-.853 1.245-1.44c.607.226 1.264.276 1.897.143.634-.13 1.217-.437 1.687-.883.445-.468.751-1.053.882-1.687.13-.633.083-1.29-.14-1.897.587-.273 1.084-.704 1.438-1.246.355-.54.553-1.17.57-1.817zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/></svg>
+          <span class="tweet-handle-text">@${esc(t.userHandle)}</span>
+          <span class="tweet-separator">·</span>
+          <span class="tweet-timestamp">${ago(t.timestamp)}</span>
+          <svg class="tweet-more" viewBox="0 0 24 24"><path d="M3 12c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm9 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm7 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" fill="currentColor"/></svg>
+        </div>
+        <div class="tweet-body">${highlight(esc(t.text))}</div>
+        ${t.media&&t.media.length ? `<div class="tweet-media-grid">${t.media.map(m=>`<img src="${m}" alt="Game board">`).join('')}</div>` : ''}
+        ${g ? `<div class="tweet-game-tag">${esc(g.tag)}</div>` : ''}
+        <div class="engagement-bar">
+          <div class="engage-btn reply" onclick="event.stopPropagation();setReply('${t.id}')">
+            <svg viewBox="0 0 24 24"><path d="M1.751 10c-.036 0-.071 0-.107.002L1.616 10c-.14.078-.686.404-.686.404l-.002.003c-.004.003-.008.005-.011.009-.097.08-.179.18-.228.29-.046.112-.07.233-.07.357 0 .017 0 .034.002.05v.002l.498 4.275c.069.588.524 1.043 1.104 1.104l4.276.498h.002c.017.002.034.002.05.002.124 0 .245-.024.357-.071.11-.048.21-.13.29-.228l.003-.003.004-.003c.006-.008.018-.018.018-.018l.403-.686c.002-.036.002-.071.002-.107 0-2.318-.92-4.54-2.558-6.176C3.791.92 1.569 0 .749 0v10h1.002zM21.483 12c.036 0 .071 0 .107-.002l.028-.002c.14-.078.686-.404.686-.404l.002-.003c.004-.003.008-.005.011-.009.097-.08.179-.18.228-.29.046-.112.07-.233.07-.357 0-.017 0-.034-.002-.05v-.002l-.498-4.275c-.069-.588-.524-1.043-1.104-1.104l-4.276-.498h-.002c-.017-.002-.034-.002-.05-.002-.124 0-.245.024-.357.071-.11.048-.21.13-.29.228l-.003.003-.004.003c-.006.008-.018.018-.018.018l-.403.686c-.002.036-.002.071-.002.107 0 2.318.92 4.54 2.558 6.176 1.638 1.636 3.86 2.556 4.68 2.556V12h-1.002z"/></svg>
+            <span>${fakeReplies}</span>
+          </div>
+          <div class="engage-btn repost">
+            <svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.791-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.791 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg>
+            <span>${fakeReposts}</span>
+          </div>
+          <div class="engage-btn like">
+            <svg viewBox="0 0 24 24"><path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.965 3.03 4.294 6.82 6.9.6.4 1.014.4 1.614 0 3.79-2.606 5.745-4.935 6.819-6.9 1.112-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-3.639 5.09-7.737 7.91-.6.4-1.694.4-2.294 0-4.098-2.82-6.386-5.43-7.737-7.91-1.375-2.52-1.246-4.77-.462-6.36.793-1.6 2.454-2.69 4.243-2.79 1.882-.09 3.806.78 5.3 3.04 1.494-2.26 3.418-3.13 5.3-3.04 1.789.1 3.45 1.19 4.243 2.79.784 1.59.913 3.84-.462 6.36z"/></svg>
+            <span>${fakeLikes}</span>
+          </div>
+          <div class="engage-btn views">
+            <svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18.75 21V8.5h2V21h-2zM13.75 21v-8h2v8h-2zM3.75 21v-4h2v4h-2z"/></svg>
+            <span>${fakeViews}</span>
+          </div>
+          <div class="engage-btn bookmark">
+            <svg viewBox="0 0 24 24"><path d="M4 4.5C4 3.12 5.119 2 6.5 2h11C18.881 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.276 0-.5.22-.5.5v14.56l6-4.29 6 4.29V4.5c0-.28-.224-.5-.5-.5h-11z"/></svg>
+          </div>
+          <div class="engage-btn share">
+            <svg viewBox="0 0 24 24"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.12 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateComposeUser(){
+  const u = S.users[postUserIdx % Math.max(S.users.length,1)];
+  const avatar = document.getElementById('composeAvatar');
+  const navAvatar = document.getElementById('navAvatar');
+  const label = document.getElementById('composeUserLabel');
+  if(u){
+    avatar.style.background = u.color||'#1D9BF0';
+    avatar.textContent = (u.name||'?')[0].toUpperCase();
+    navAvatar.style.background = u.color||'#1D9BF0';
+    navAvatar.textContent = (u.name||'?')[0].toUpperCase();
+    label.textContent = u.name + ' @' + u.handle;
+  } else {
+    avatar.style.background = '#1D9BF0';
+    avatar.textContent = '?';
+    navAvatar.style.background = '#1D9BF0';
+    navAvatar.textContent = '?';
+    label.textContent = 'Add a player first';
+  }
+}
+
+function cyclePostUser(){
+  if(!S.users.length) return;
+  postUserIdx = (postUserIdx + 1) % S.users.length;
+  updateComposeUser();
+}
+
+function updateComposeBtn(){
+  const btn = document.getElementById('composeBtn');
+  btn.classList.toggle('ready', document.getElementById('postText').value.trim().length > 0);
+}
+
+function addGame(){
+  const t=document.getElementById('ngt').value.trim();
+  const tag=document.getElementById('ngtag').value.trim();
+  const st=document.getElementById('ngst').value.trim();
+  if(!t||!tag) return;
+  S.games.push({id:Date.now().toString(),title:t,tag,status:st,description:''});
+  document.getElementById('ngt').value='';
+  document.getElementById('ngtag').value='';
+  document.getElementById('ngst').value='';
+  document.getElementById('gameAdmin').style.display='none';
+  save(); render();
+}
+
+function addUser(){
+  const n=document.getElementById('nun').value.trim();
+  const h=document.getElementById('nuh').value.trim();
+  const c=document.getElementById('nuc').value;
+  if(!n||!h) return;
+  S.users.push({id:Date.now().toString(),name:n,handle:h,color:c});
+  document.getElementById('nun').value='';
+  document.getElementById('nuh').value='';
+  document.getElementById('userAdmin').style.display='none';
+  save(); render();
+}
+
+function postUpdate(){
+  const txt=document.getElementById('postText').value.trim();
+  const u=S.users[postUserIdx % Math.max(S.users.length,1)];
+  if(!txt||!u) return;
+  const g=S.games[gi];
+  S.tweets.push({
+    id:Date.now().toString(),
+    gameId:g?g.id:null,
+    userId:u.id, userName:u.name, userHandle:u.handle, userColor:u.color,
+    text:txt, replyToId:rid, media:[], timestamp:new Date().toISOString()
+  });
+  document.getElementById('postText').value='';
+  updateComposeBtn();
+  clearReply();
+  save(); render();
+}
+
+function setReply(id){
+  const t=S.tweets.find(x=>x.id===id);
+  if(!t) return;
+  rid=id;
+  document.getElementById('composeReplyBar').style.display='block';
+  document.getElementById('composeReplyTo').textContent='@'+t.userHandle;
+  document.getElementById('postText').focus();
+}
+
+function clearReply(){
+  rid=null;
+  document.getElementById('composeReplyBar').style.display='none';
+}
+
+function toggleAdmin(id){
+  const el=document.getElementById(id);
+  el.style.display = el.style.display==='none' ? 'block' : 'none';
+}
+
+function showTab(tab){
+  document.getElementById('tabForYou').classList.toggle('active', tab==='foryou');
+  document.getElementById('tabFollowing').classList.toggle('active', tab==='following');
+}
+
 function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function hl(h){return h.replace(/@(\w+)/g,'<span class="mention">@$1</span>')}
+function highlight(h){return h.replace(/@(\w+)/g,'<span class="mention">@$1</span>').replace(/#(\w+)/g,'<span class="hashtag">#$1</span>')}
 function ago(ts){if(!ts)return'';const d=Date.now()-new Date(ts).getTime(),m=Math.floor(d/6e4);if(m<1)return'now';if(m<60)return m+'m';const h=Math.floor(m/60);if(h<24)return h+'h';return Math.floor(h/24)+'d'}
-function togglePanel(s){const el=document.getElementById(s==='left'?'leftSidebar':'rightSidebar');el.style.display=el.style.display==='none'?'':'none'}
+
 init();
 </script>
 </body>
